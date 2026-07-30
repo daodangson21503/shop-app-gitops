@@ -1,0 +1,28 @@
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata:
+  name: shop-app
+spec:
+  gateways:
+  - shop-app-gateway
+  hosts:
+  - '*'
+  http:
+  - match:
+    - uri:
+        prefix: /api/
+    - uri:
+        prefix: /uploads/
+    route:
+    - destination:
+        host: shop-app-backend
+        port:
+          number: 3000
+  - match:
+    - uri:
+        prefix: /
+    route:
+    - destination:
+        host: shop-app-frontend
+        port:
+          number: 3000
