@@ -3,7 +3,7 @@ kind: Deployment
 metadata:
   name: shop-app-frontend
 spec:
-  replicas: 2
+  replicas: 1
   selector:
     matchLabels:
       app: shop-app-frontend
